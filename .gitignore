@@ -31,3 +31,4 @@ Makefile
 # Other system files
 *.log
 *.tmp
+accounts.txt

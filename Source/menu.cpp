@@ -3,6 +3,7 @@
 #include <limits>
 #include "Menu.h"
 #include "Game.h"
+#include "Login.h"
 
 using namespace std;
 
@@ -22,11 +23,11 @@ static void newGameMenu()
         playGame(501);
 }
 
-void mainMenu()
+void mainMenu(bool isAdmin)
 {
     int choice = 0;
 
-    while (choice != 8)   // keep showing the menu until Exit
+    while (choice != 9)   // keep showing the menu until Exit
     {
         cout << "\n================================" << endl;
         cout << "          DART CHECKER" << endl;
@@ -38,7 +39,8 @@ void mainMenu()
         cout << "5. Clubs" << endl;
         cout << "6. Leagues" << endl;
         cout << "7. Tournaments" << endl;
-        cout << "8. Exit" << endl;
+        cout << "8. Manage Accounts (admin)" << endl;
+        cout << "9. Exit" << endl;
         cout << "================================" << endl;
         cout << "Enter choice: ";
 
@@ -58,9 +60,14 @@ void mainMenu()
             case 5: cout << "Opening Clubs..." << endl; break;          // Brendan
             case 6: cout << "Opening Leagues..." << endl; break;        // Brendan
             case 7: cout << "Opening Tournaments..." << endl; break;    // Brendan
-            case 8: cout << "Exiting..." << endl; break;
+            case 8:
+                if (isAdmin)
+                    accountMenu();
+                else
+                    cout << "Only admins can manage accounts." << endl;
+                break;
+            case 9: cout << "Exiting..." << endl; break;
             default: cout << "Invalid selection!" << endl;
         }
     }
 }
-
