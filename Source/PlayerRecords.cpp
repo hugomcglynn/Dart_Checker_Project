@@ -8,6 +8,7 @@
 #include <string>
 #include "Player.h"
 #include "PlayerRecords.h"
+#include "Club.h"
 
 using namespace std;
 
@@ -175,7 +176,8 @@ void showLeaderboard()
     {
         cout << i + 1 << ". " << sorted[i].name
              << " - Wins: " << sorted[i].wins
-             << ", Losses: " << sorted[i].losses << endl;
+             << ", Losses: " << sorted[i].losses
+             << " | Club: " << findClubOf(sorted[i].name) << endl;
     }
 }
 

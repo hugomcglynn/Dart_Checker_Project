@@ -5,6 +5,9 @@
 #include "Game.h"
 #include "Login.h"
 #include "PlayerRecords.h"
+#include "Club.h"
+#include "League.h"
+#include "Tournament.h"
 
 using namespace std;
 
@@ -61,9 +64,9 @@ void mainMenu(bool isAdmin)
             case 2: showHistory(); break;               // Gary
             case 3: showLeaderboard(); break;           // Gary/Brendan
             case 4: playerMenu(isAdmin); break;         // Gary
-            case 5: cout << "Opening Clubs..." << endl; break;          // Brendan
-            case 6: cout << "Opening Leagues..." << endl; break;        // Brendan
-            case 7: cout << "Opening Tournaments..." << endl; break;    // Brendan
+            case 5: clubMenu(isAdmin); break;          // Brendan
+            case 6: leagueMenu(isAdmin); break;        // Brendan
+            case 7: tournamentMenu(isAdmin); break;    // Brendan
             case 8: cout << "Exiting..." << endl; break;
             case 9:
                 if (isAdmin)
