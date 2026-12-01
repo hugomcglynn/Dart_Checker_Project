@@ -4,6 +4,7 @@
 #include "Menu.h"
 #include "Game.h"
 #include "Login.h"
+#include "PlayerRecords.h"
 
 using namespace std;
 
@@ -27,7 +28,7 @@ void mainMenu(bool isAdmin)
 {
     int choice = 0;
 
-    while (choice != 9)   // keep showing the menu until Exit
+    while (choice != 8)   // keep showing the menu until Exit
     {
         cout << "\n================================" << endl;
         cout << "          DART CHECKER" << endl;
@@ -39,8 +40,11 @@ void mainMenu(bool isAdmin)
         cout << "5. Clubs" << endl;
         cout << "6. Leagues" << endl;
         cout << "7. Tournaments" << endl;
-        cout << "8. Manage Accounts (admin)" << endl;
-        cout << "9. Exit" << endl;
+        cout << "8. Exit" << endl;
+
+        if (isAdmin)
+            cout << "9. Manage Accounts" << endl;   // only admins see this
+
         cout << "================================" << endl;
         cout << "Enter choice: ";
 
@@ -54,19 +58,19 @@ void mainMenu(bool isAdmin)
         switch (choice)
         {
             case 1: newGameMenu(); break;
-            case 2: cout << "Opening Game History..." << endl; break;   // Gary
-            case 3: cout << "Opening Leaderboards..." << endl; break;   // Gary/Brendan
-            case 4: cout << "Opening Player Profiles..." << endl; break; // Gary
+            case 2: showHistory(); break;               // Gary
+            case 3: showLeaderboard(); break;           // Gary/Brendan
+            case 4: playerMenu(isAdmin); break;         // Gary
             case 5: cout << "Opening Clubs..." << endl; break;          // Brendan
             case 6: cout << "Opening Leagues..." << endl; break;        // Brendan
             case 7: cout << "Opening Tournaments..." << endl; break;    // Brendan
-            case 8:
+            case 8: cout << "Exiting..." << endl; break;
+            case 9:
                 if (isAdmin)
                     accountMenu();
                 else
-                    cout << "Only admins can manage accounts." << endl;
+                    cout << "Invalid selection!" << endl;   // users don't have option 9
                 break;
-            case 9: cout << "Exiting..." << endl; break;
             default: cout << "Invalid selection!" << endl;
         }
     }

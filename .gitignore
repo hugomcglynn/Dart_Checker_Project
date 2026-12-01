@@ -32,3 +32,5 @@ Makefile
 *.log
 *.tmp
 accounts.txt
+players.txt
+history.txt

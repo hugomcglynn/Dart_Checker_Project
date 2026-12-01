@@ -3,6 +3,7 @@
 #include <string>
 #include "Game.h"
 #include "Score.h"
+#include "PlayerRecords.h" //Gary added this
 
 using namespace std;
 
@@ -71,9 +72,10 @@ void playGame(int startingScore)
                 break;
         }
 
-        if (result == WIN)
+         if (result == WIN)
         {
             cout << "\n" << names[current] << " checks out and WINS!" << endl;
+            recordGame(names, numPlayers, names[current], startingScore);   // Gary: save the result
             gameOver = true;
         }
         else
