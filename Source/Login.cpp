@@ -101,84 +101,111 @@ string login()
     return "";
 }
 
+// Ask for the new account details and add it to the array
+void addAccount()
+{
+    if (accountCount == MAX_ACCOUNTS)
+    {
+        cout << "Account list is full." << endl;
+        return;
+    }
+
+    string username, password;
+    char makeAdmin;
+
+    cout << "New username (one word): ";
+    cin >> username;
+
+    if (findAccount(username) != -1)
+    {
+        cout << "That username is already taken." << endl;
+        return;
+    }
+
+    cout << "Password (one word): ";
+    cin >> password;
+    cout << "Make this an admin? (y/n): ";
+    cin >> makeAdmin;
+
+    accounts[accountCount].username = username;
+    accounts[accountCount].password = password;
+
+    if (makeAdmin == 'y' || makeAdmin == 'Y')
+        accounts[accountCount].role = "admin";
+    else
+        accounts[accountCount].role = "user";
+
+    accountCount++;
+    saveAccounts();
+    cout << username << " added." << endl;
+}
+
+// Remove an account by username
+void removeAccount()
+{
+    string username;
+    cout << "Username to remove: ";
+    cin >> username;
+
+    int index = findAccount(username);
+
+    if (index == -1)
+    {
+        cout << "No account called " << username << endl;
+        return;
+    }
+
+    // Move every account after it one place to the left
+    for (int i = index; i < accountCount - 1; i++)
+    {
+        accounts[i] = accounts[i + 1];
+    }
+
+    accountCount--;
+    saveAccounts();
+    cout << username << " removed." << endl;
+}
+
 void accountMenu()
 {
     int choice = 0;
 
-    cout << "\n1. View accounts" << endl;
-    cout << "2. Add account" << endl;
-    cout << "3. Remove account" << endl;
-    cout << "4. Back" << endl;
-    cout << "Enter choice: ";
-    cin >> choice;
-
-    if (choice == 1)
+    while (choice != 4)   // stay in this menu until Back
     {
-        // Show usernames and roles, never passwords
-        for (int i = 0; i < accountCount; i++)
-        {
-            cout << i + 1 << ". " << accounts[i].username << " (" << accounts[i].role << ")" << endl;
-        }
-    }
-    else if (choice == 2)
-    {
-        if (accountCount == MAX_ACCOUNTS)
-        {
-            cout << "Account list is full." << endl;
-            return;
-        }
+        cout << "\n----- MANAGE ACCOUNTS -----" << endl;
+        cout << "1. View accounts" << endl;
+        cout << "2. Add account" << endl;
+        cout << "3. Remove account" << endl;
+        cout << "4. Back" << endl;
+        cout << "Enter choice: ";
 
-        string username, password;
-        char makeAdmin;
-
-        cout << "New username (one word): ";
-        cin >> username;
-
-        if (findAccount(username) != -1)
+        if (!(cin >> choice))   // typed letters instead of a number
         {
-            cout << "That username is already taken." << endl;
-            return;
+            cin.clear();
+            cin.ignore(1000, '\n');
+            choice = 0;
         }
 
-        cout << "Password (one word): ";
-        cin >> password;
-        cout << "Make this an admin? (y/n): ";
-        cin >> makeAdmin;
-
-        accounts[accountCount].username = username;
-        accounts[accountCount].password = password;
-
-        if (makeAdmin == 'y' || makeAdmin == 'Y')
-            accounts[accountCount].role = "admin";
-        else
-            accounts[accountCount].role = "user";
-
-        accountCount++;
-        saveAccounts();
-        cout << username << " added." << endl;
-    }
-    else if (choice == 3)
-    {
-        string username;
-        cout << "Username to remove: ";
-        cin >> username;
-
-        int index = findAccount(username);
-
-        if (index == -1)
+        if (choice == 1)
         {
-            cout << "No account called " << username << endl;
-            return;
+            // Show usernames and roles, never passwords
+            cout << "\nAccounts:" << endl;
+            for (int i = 0; i < accountCount; i++)
+            {
+                cout << i + 1 << ". " << accounts[i].username << " (" << accounts[i].role << ")" << endl;
+            }
         }
-
-        // Move every account after it one place to the left
-        for (int i = index; i < accountCount - 1; i++)
+        else if (choice == 2)
         {
-            accounts[i] = accounts[i + 1];
+            addAccount();
         }
-
-        accountCount--;
-        saveAccounts();
-        cout << username << " removed." << endl;
+        else if (choice == 3)
+        {
+            removeAccount();
+        }
+        else if (choice != 4)
+        {
+            cout << "Invalid selection!" << endl;
+        }
     }
 }
