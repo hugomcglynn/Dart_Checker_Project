@@ -1,6 +1,5 @@
 //Menu.cpp
 #include <iostream>
-#include <limits>
 #include "Menu.h"
 #include "Game.h"
 #include "Login.h"
@@ -54,7 +53,7 @@ void mainMenu(bool isAdmin)
         if (!(cin >> choice))
         {
             cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cin.ignore(1000, '\n');
             choice = 0;
         }
 
