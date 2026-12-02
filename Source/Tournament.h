@@ -30,6 +30,7 @@ public:
     void display();        // fixtures, results and the champion
 };
 
+void loadTournaments();              // read tournaments.txt when the program starts
 void tournamentMenu(bool isAdmin);   // 7. Tournaments
 
 #endif

@@ -1,6 +1,10 @@
 //Club.cpp
 // Brendan - Tournaments, clubs and leagues
+// clubs.txt stores one club per line:   name memberCount member1 member2 ...
+// e.g.   City 2 Hugo Gary
+
 #include <iostream>
+#include <fstream>
 #include <string>
 #include "Club.h"
 #include "PlayerRecords.h"
@@ -11,6 +15,53 @@ const int MAX_CLUBS = 10;
 
 Club clubs[MAX_CLUBS];   // every club
 int clubCount = 0;       // how many slots of the array are in use
+
+// Write every club to clubs.txt (replaces the old file)
+void saveClubs()
+{
+    ofstream file("clubs.txt");
+
+    for (int i = 0; i < clubCount; i++)
+    {
+        file << clubs[i].name << " " << clubs[i].memberCount;
+
+        for (int j = 0; j < clubs[i].memberCount; j++)
+        {
+            file << " " << clubs[i].members[j];
+        }
+        file << endl;
+    }
+}
+
+// Read clubs.txt into the array
+void loadClubs()
+{
+    ifstream file("clubs.txt");   // if there's no file yet, the loop just doesn't run
+    string clubName, member;
+    int count;
+
+    clubCount = 0;
+
+    while (clubCount < MAX_CLUBS && file >> clubName >> count)
+    {
+        clubs[clubCount].name = clubName;
+        clubs[clubCount].memberCount = 0;
+
+        // Read that many member names
+        for (int j = 0; j < count; j++)
+        {
+            file >> member;
+
+            if (clubs[clubCount].memberCount < MAX_MEMBERS)
+            {
+                clubs[clubCount].members[clubs[clubCount].memberCount] = member;
+                clubs[clubCount].memberCount++;
+            }
+        }
+
+        clubCount++;
+    }
+}
 
 void Club::display()
 {
@@ -72,6 +123,7 @@ void createClub()
     clubs[clubCount].name = clubName;
     clubs[clubCount].memberCount = 0;
     clubCount++;
+    saveClubs();
 
     cout << clubName << " created." << endl;
 }
@@ -113,6 +165,7 @@ void addToClub()
 
     clubs[c].members[clubs[c].memberCount] = playerName;
     clubs[c].memberCount++;
+    saveClubs();
 
     cout << playerName << " joined " << clubName << "." << endl;
 }

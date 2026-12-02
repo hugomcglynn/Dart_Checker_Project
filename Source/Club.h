@@ -17,6 +17,7 @@ public:
     void display();   // print the club and its members
 };
 
+void loadClubs();                                 // read clubs.txt when the program starts
 void clubMenu(bool isAdmin);                      // 5. Clubs
 std::string findClubOf(std::string playerName);   // used by Gary's leaderboard
 

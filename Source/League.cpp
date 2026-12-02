@@ -1,8 +1,11 @@
 //League.cpp
 // Brendan - Tournaments, clubs and leagues
 // A win is worth 2 points.
+// leagues.txt stores each league as:   name rowCount
+// then one line per player:            name played won
 
 #include <iostream>
+#include <fstream>
 #include <string>
 #include "League.h"
 #include "PlayerRecords.h"
@@ -13,6 +16,57 @@ const int MAX_LEAGUES = 5;
 
 League leagues[MAX_LEAGUES];   // every league
 int leagueCount = 0;           // how many slots of the array are in use
+
+// Write every league to leagues.txt (replaces the old file)
+void saveLeagues()
+{
+    ofstream file("leagues.txt");
+
+    for (int i = 0; i < leagueCount; i++)
+    {
+        file << leagues[i].name << " " << leagues[i].rowCount << endl;
+
+        for (int j = 0; j < leagues[i].rowCount; j++)
+        {
+            file << leagues[i].table[j].name << " "
+                 << leagues[i].table[j].played << " "
+                 << leagues[i].table[j].won << endl;
+        }
+    }
+}
+
+// Read leagues.txt into the array
+void loadLeagues()
+{
+    ifstream file("leagues.txt");   // if there's no file yet, the loop just doesn't run
+    string leagueName, playerName;
+    int count, played, won;
+
+    leagueCount = 0;
+
+    while (leagueCount < MAX_LEAGUES && file >> leagueName >> count)
+    {
+        leagues[leagueCount].name = leagueName;
+        leagues[leagueCount].rowCount = 0;
+
+        // Read that many rows of the table
+        for (int j = 0; j < count; j++)
+        {
+            file >> playerName >> played >> won;
+
+            int row = leagues[leagueCount].rowCount;
+            if (row < MAX_LEAGUE_PLAYERS)
+            {
+                leagues[leagueCount].table[row].name = playerName;
+                leagues[leagueCount].table[row].played = played;
+                leagues[leagueCount].table[row].won = won;
+                leagues[leagueCount].rowCount++;
+            }
+        }
+
+        leagueCount++;
+    }
+}
 
 int League::findRow(string playerName)
 {
@@ -85,6 +139,7 @@ void createLeague()
     leagues[leagueCount].name = leagueName;
     leagues[leagueCount].rowCount = 0;
     leagueCount++;
+    saveLeagues();
 
     cout << leagueName << " created." << endl;
 }
@@ -129,6 +184,7 @@ void addToLeague()
     leagues[l].table[row].played = 0;
     leagues[l].table[row].won = 0;
     leagues[l].rowCount++;
+    saveLeagues();
 
     cout << playerName << " added to " << leagueName << "." << endl;
 }
@@ -164,6 +220,7 @@ void recordLeagueResult()
     leagues[l].table[w].played++;
     leagues[l].table[w].won++;
     leagues[l].table[lo].played++;
+    saveLeagues();
 
     cout << "Result saved." << endl;
 }

@@ -1,8 +1,12 @@
 //Tournament.cpp
 // Brendan - Tournaments, clubs and leagues
 // Every player plays every other player once. Most wins = champion.
+// tournaments.txt stores each tournament as:   name entrantCount fixtureCount
+// then the entrants' names, then one line per fixture:   player1 player2 winner
+// A winner of "-" means the match hasn't been played yet.
 
 #include <iostream>
+#include <fstream>
 #include <string>
 #include "Tournament.h"
 #include "PlayerRecords.h"
@@ -13,6 +17,74 @@ const int MAX_TOURNAMENTS = 5;
 
 Tournament tournaments[MAX_TOURNAMENTS];   // every tournament
 int tournamentCount = 0;                   // how many slots of the array are in use
+
+// Write every tournament to tournaments.txt (replaces the old file)
+void saveTournaments()
+{
+    ofstream file("tournaments.txt");
+
+    for (int i = 0; i < tournamentCount; i++)
+    {
+        file << tournaments[i].name << " "
+             << tournaments[i].entrantCount << " "
+             << tournaments[i].fixtureCount << endl;
+
+        for (int j = 0; j < tournaments[i].entrantCount; j++)
+        {
+            file << tournaments[i].entrants[j] << " ";
+        }
+        file << endl;
+
+        for (int j = 0; j < tournaments[i].fixtureCount; j++)
+        {
+            string winner = tournaments[i].fixtures[j].winner;
+            if (winner == "")
+                winner = "-";   // a blank can't be read back, so save "-" instead
+
+            file << tournaments[i].fixtures[j].player1 << " "
+                 << tournaments[i].fixtures[j].player2 << " "
+                 << winner << endl;
+        }
+    }
+}
+
+// Read tournaments.txt into the array
+void loadTournaments()
+{
+    ifstream file("tournaments.txt");   // if there's no file yet, the loop just doesn't run
+    string tournamentName;
+    int entrants, fixtures;
+
+    tournamentCount = 0;
+
+    while (tournamentCount < MAX_TOURNAMENTS && file >> tournamentName >> entrants >> fixtures)
+    {
+        if (entrants > MAX_ENTRANTS || fixtures > MAX_FIXTURES)
+            break;   // the file has been changed by hand, so stop
+
+        int t = tournamentCount;
+        tournaments[t].name = tournamentName;
+        tournaments[t].entrantCount = entrants;
+        tournaments[t].fixtureCount = fixtures;
+
+        for (int j = 0; j < entrants; j++)
+        {
+            file >> tournaments[t].entrants[j];
+        }
+
+        for (int j = 0; j < fixtures; j++)
+        {
+            file >> tournaments[t].fixtures[j].player1
+                 >> tournaments[t].fixtures[j].player2
+                 >> tournaments[t].fixtures[j].winner;
+
+            if (tournaments[t].fixtures[j].winner == "-")
+                tournaments[t].fixtures[j].winner = "";   // "-" means not played yet
+        }
+
+        tournamentCount++;
+    }
+}
 
 void Tournament::makeFixtures()
 {
@@ -129,6 +201,7 @@ void createTournament()
     tournaments[tournamentCount].entrantCount = 0;
     tournaments[tournamentCount].fixtureCount = 0;
     tournamentCount++;
+    saveTournaments();
 
     cout << tournamentName << " created." << endl;
 }
@@ -179,6 +252,7 @@ void addToTournament()
 
     tournaments[t].entrants[tournaments[t].entrantCount] = playerName;
     tournaments[t].entrantCount++;
+    saveTournaments();
 
     cout << playerName << " added to " << tournamentName << "." << endl;
 }
@@ -203,6 +277,7 @@ void startTournament()
     }
 
     tournaments[t].makeFixtures();
+    saveTournaments();
     cout << "Fixtures made." << endl;
     tournaments[t].display();
 }
@@ -244,6 +319,7 @@ void recordTournamentResult()
     }
 
     tournaments[t].fixtures[f].winner = winner;
+    saveTournaments();
     cout << "Result saved." << endl;
 }
 

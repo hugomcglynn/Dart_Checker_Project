@@ -27,6 +27,7 @@ public:
     void showTable();                      // print the table, top first
 };
 
+void loadLeagues();              // read leagues.txt when the program starts
 void leagueMenu(bool isAdmin);   // 6. Leagues
 
 #endif
