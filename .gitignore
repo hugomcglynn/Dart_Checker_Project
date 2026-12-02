@@ -34,3 +34,6 @@ Makefile
 accounts.txt
 players.txt
 history.txt
+clubs.txt
+leagues.txt
+tournaments.txt
