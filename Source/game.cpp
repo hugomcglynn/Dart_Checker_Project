@@ -20,15 +20,41 @@ void playGame(int startingScore)
     {
         cout << "How many players (1-8)? ";
         cin >> numPlayers;
+
+        if (cin.fail())   // typed letters instead of a number
+        {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            numPlayers = 0;   // not valid, so the loop asks again
+        }
     }
 
 
     for (int i = 0; i < numPlayers; i++)
     {
-        cout << "Name of player " << i + 1 << ": ";
-        cin >> names[i];
+        bool taken = true;
+
+        while (taken)   // keep asking until the name isn't already in this game
+        {
+            cout << "Name of player " << i + 1 << ": ";
+            cin >> names[i];
+
+            taken = false;
+            for (int j = 0; j < i; j++)   // check every name entered before this one
+            {
+                if (names[j] == names[i])
+                    taken = true;
+            }
+
+            if (taken)
+                cout << "That name is already in this game." << endl;
+        }
+
         remScores[i] = startingScore;
     }
+
+    cout << "\nRules: finish on exactly 0, and the last dart must be a double." << endl;
+    cout << "For each dart, enter the number (0 = miss, 25 = bull), then S, D or T." << endl;
 
     int current = 0;          // whose turn it is
     bool gameOver = false;
@@ -54,13 +80,23 @@ void playGame(int startingScore)
             {
                 cout << "Enter number (0 = miss, 25 = bull): ";
                 cin >> number;
-                cout << "Enter multiplier (S, D, T): ";
-                cin >> multiplier;
 
-                valid = isValidDart(number, multiplier);
+                if (cin.fail())   // typed letters instead of a number
+                {
+                    cin.clear();
+                    cin.ignore(1000, '\n');
+                    cout << "Please enter a number." << endl;
+                }
+                else
+                {
+                    cout << "Enter multiplier (S, D, T): ";
+                    cin >> multiplier;
 
-                if (!valid)
-                    cout << "Invalid dart, try again." << endl;
+                    valid = isValidDart(number, multiplier);
+
+                    if (!valid)
+                        cout << "Invalid dart, try again." << endl;
+                }
             }
 
             int dartScore = calculateDartScore(number, multiplier);
